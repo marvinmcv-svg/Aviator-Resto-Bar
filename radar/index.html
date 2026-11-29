@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#587019">
+<title>Radar Aviator · Seguí tu pedido</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#587019; --red-deep:#34440a; --wine:#11150a; --cream:#f6f0da; --cream-2:#e7dcb8; --paper:#fffaf0; --mustard:#f2c71f; --pink:#d2232a; --ink:#1b1f0e; --wa:#25d366; --ease:cubic-bezier(.2,.8,.2,1); }
+  * { box-sizing: border-box; } body { margin: 0; font: 16px/1.55 "DM Sans", system-ui, sans-serif; background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .top { background: radial-gradient(60% 80% at 80% 20%, rgba(242,199,31,.18), transparent 70%), var(--red); color: var(--cream); padding: 22px 20px 120px; text-align: center; position: relative; }
+  .brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-family: "Titan One", sans-serif; font-size: 1.35rem; letter-spacing: .03em; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 2px var(--cream); }
+  .eyebrow { margin: 36px 0 8px; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--mustard); }
+  h1 { font-family: "Titan One", sans-serif; font-weight: 400; font-size: clamp(2.3rem, 8vw, 3.8rem); line-height: .98; margin: 0 auto 10px; max-width: 14ch; text-shadow: 0 .06em 0 var(--red-deep); }
+  .sub { margin: 0 auto; max-width: 40ch; opacity: .9; }
+  .teeth { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: conic-gradient(from -45deg at 50% 100%, var(--cream) 90deg, transparent 0) 0 0 / 44px 22px, var(--pink); }
+  .card { max-width: 560px; margin: -84px auto 40px; background: var(--paper); border-radius: 26px; box-shadow: 0 40px 80px -30px rgba(17,21,10,.5); padding: 24px; position: relative; z-index: 2; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .code { font-family: "Titan One", sans-serif; font-size: 1.7rem; line-height: 1; } .code small { display: block; font-family: "DM Sans"; font-size: .8rem; font-weight: 700; opacity: .6; margin-top: 4px; }
+  .pill { padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; background: var(--red); color: var(--cream); }
+  .tl { list-style: none; margin: 22px 0 6px; padding: 0; }
+  .tl li { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; position: relative; color: rgba(27,31,14,.45); font-weight: 600; }
+  .tl li::before { content: ""; position: absolute; left: 16px; top: -10px; height: 20px; width: 2px; background: var(--cream-2); }
+  .tl li:first-child::before { display: none; }
+  .tl .b { width: 34px; height: 34px; border-radius: 50%; background: var(--cream); box-shadow: inset 0 0 0 2px var(--cream-2); display: grid; place-items: center; font-size: .95rem; position: relative; z-index: 1; }
+  .tl li.done { color: var(--ink); } .tl li.done .b { background: var(--red); color: var(--cream); box-shadow: none; } .tl li.done::before { background: var(--red); }
+  .tl li.now { color: var(--ink); font-weight: 800; } .tl li.now .b { background: var(--mustard); box-shadow: 0 0 0 0 rgba(242,199,31,.7); animation: pulse 1.6s infinite; }
+  .tl time { font-size: .82rem; font-weight: 700; opacity: .7; }
+  .cancel { background: #ffe1df; color: #9b1c16; border-radius: 16px; padding: 14px 16px; font-weight: 700; margin: 16px 0; }
+  .items { border-top: 2px dashed var(--cream-2); margin-top: 16px; padding-top: 14px; }
+  .items div { display: flex; justify-content: space-between; padding: 3px 0; }
+  .tot { font-weight: 800; font-size: 1.1rem; border-top: 1px solid var(--cream-2); margin-top: 8px; padding-top: 8px; }
+  .eta { background: var(--cream); border-radius: 16px; padding: 12px 16px; margin-top: 16px; font-weight: 700; display: flex; gap: 10px; align-items: center; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 16px; padding: 15px 20px; border-radius: 999px; background: var(--wa); color: #062e14; font-weight: 800; text-decoration: none; }
+  .btn--ghost { background: transparent; color: var(--red-deep); box-shadow: inset 0 0 0 2px var(--red-deep); }
+  .demo { text-align: center; font-size: .8rem; font-weight: 700; color: var(--pink); margin: 0 0 10px; }
+  .foot { text-align: center; font-size: .8rem; opacity: .6; padding: 0 20px 40px; }
+  .skeleton { height: 18px; border-radius: 8px; background: linear-gradient(90deg, var(--cream), var(--cream-2), var(--cream)); background-size: 200% 100%; animation: sh 1.2s infinite; margin: 10px 0; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(242,199,31,0); } 100% { box-shadow: 0 0 0 0 rgba(242,199,31,0); } }
+  @keyframes sh { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/img/logo.png" width="40" height="40" alt="">AVIATOR</a>
+  <p class="eyebrow">Radar Aviator · seguí tu pedido</p>
+  <h1 id="head">Buscando tu vuelo…</h1>
+  <p class="sub" id="sub">Un segundo, estamos consultando la torre de control.</p>
+  <div class="teeth"></div>
+</header>
+<main class="card" id="card" aria-live="polite"><div class="skeleton"></div><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:85%"></div></main>
+<p class="foot">Aviator · Santa Cruz de la Sierra · <a href="/">aviator</a></p>
+<script src="/js/config.js"></script>
+<script>
+(function () {
+  "use strict";
+  const CFG = window.AVIATOR_CONFIG || {};
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hm = (iso) => new Date(iso).toLocaleTimeString("es-BO", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/La_Paz" });
+  const params = new URLSearchParams(location.search);
+  const token = params.get("t") || "";
+  const demo = params.get("demo") === "1";
+  const LABEL = { new: "Recibido", confirmed: "Confirmado", preparing: "En preparación", grilling: "En la parrilla", ready: "Listo", out_for_delivery: "En camino", delivered: "Entregado" };
+  const ICON = { new: "✓", confirmed: "✓", preparing: "🍳", grilling: "🔥", ready: "✓", out_for_delivery: "🛵", delivered: "✈" };
+  const HEAD = {
+    new: ["¡Recibimos tu pedido!", "La torre de control ya lo tiene. En un ratito lo confirma tu sucursal."],
+    confirmed: ["Pedido confirmado ✈️", "Tu sucursal ya lo aceptó y lo pone en pista."],
+    preparing: ["Preparando tu vuelo", "Estamos armando todo en la cocina del hangar."],
+    grilling: ["En la parrilla 🔥", "Tus burgers y cortes están tomando color."],
+    ready: ["¡Listo para despegar!", "Tu pedido está listo."],
+    out_for_delivery: ["En camino 🛵", "Ya salió del hangar rumbo a tu pista."],
+    delivered: ["¡Buen provecho!", "Gracias por volar con Aviator. ¡Te esperamos de nuevo!"],
+    cancelled: ["Pedido cancelado", "Si fue un error, escribile a tu sucursal."],
+  };
+  let timer = null;
+
+  function notFound() {
+    $("#head").textContent = "No encontramos ese pedido";
+    $("#sub").textContent = "Revisá el link que te llegó por WhatsApp.";
+    $("#card").innerHTML = `<p style="margin:0 0 6px">Puede que el link esté incompleto. Si hiciste un pedido, tu sucursal te ayuda por WhatsApp.</p>
+      <a class="btn" href="https://wa.me/59175552233?text=${encodeURIComponent("¡Hola Aviator! Quiero consultar por mi pedido")}" target="_blank" rel="noopener">Escribir a Aviator por WhatsApp</a>
+      <a class="btn btn--ghost" href="/">Ir al inicio</a>`;
+  }
+  function render(o) {
+    const [h, s] = HEAD[o.status] || HEAD.new;
+    $("#head").textContent = o.status === "ready" && o.service === "pickup" ? "¡Listo para recoger!" : h;
+    $("#sub").textContent = (o.first_name ? `${o.first_name}, ` : "") + (o.status === "ready" && o.service === "pickup" ? "pasá por la sucursal cuando quieras." : s.charAt(0).toLowerCase() + s.slice(1));
+    document.title = `${LABEL[o.status] || "Cancelado"} · ${o.code} · Radar Aviator`;
+    const steps = ["new", "confirmed", "preparing", "grilling", "ready", ...(o.service === "delivery" ? ["out_for_delivery"] : []), "delivered"];
+    const when = {}; (o.events || []).forEach((e) => { when[e.status] = e.at; });
+    const curIdx = steps.indexOf(o.status);
+    const tl = o.status === "cancelled" ? "" : `<ol class="tl">${steps.map((st, i) => `<li class="${i < curIdx || o.status === "delivered" ? "done" : i === curIdx ? "now" : ""}"><span class="b" aria-hidden="true">${ICON[st]}</span><span>${st === "delivered" && o.service === "pickup" ? "Retirado" : LABEL[st]}</span><time>${when[st] && i <= curIdx ? hm(when[st]) : ""}</time></li>`).join("")}</ol>`;
+    const created = new Date(o.created_at).getTime();
+    const prep = (o.store && o.store.prep_minutes) || 20;
+    const eta = o.scheduled_for ? hm(o.scheduled_for) : hm(new Date(created + prep * 60000).toISOString());
+    const wa = o.store ? `https://wa.me/${o.store.whatsapp}?text=${encodeURIComponent(`¡Hola Aviator ${o.store.name}! Consulto por mi pedido ${o.code}`)}` : null;
+    $("#card").innerHTML = `${demo ? '<p class="demo">Vista de ejemplo · no es un pedido real</p>' : ""}
+      <div class="row"><div class="code">${esc(o.code)}<small>N.º ${esc(o.order_no)} del día · ${esc(o.store ? o.store.name : "")}</small></div><span class="pill">${o.service === "delivery" ? "Delivery" : "Para recoger"}</span></div>
+      ${o.status === "cancelled" ? `<div class="cancel">Cancelado${o.cancel_reason ? `: ${esc(o.cancel_reason)}` : ""}</div>` : tl}
+      ${!["delivered", "cancelled"].includes(o.status) ? `<div class="eta">🕐 ${o.scheduled_for ? "Programado para las" : "Listo aprox. a las"} ${esc(eta)}</div>` : ""}
+      <div class="items">${(o.items || []).map((i) => `<div><span>${esc(i.qty)}× ${esc(i.name)}</span></div>`).join("")}
+      ${+o.delivery_fee ? `<div><span>Envío</span><span>Bs ${esc(o.delivery_fee)}</span></div>` : ""}<div class="tot"><span>Total</span><span>Bs ${esc(Number(o.total).toLocaleString("es-BO"))}</span></div></div>
+      ${wa ? `<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">Preguntar por ${esc(o.code)} por WhatsApp</a>` : ""}`;
+    if (["delivered", "cancelled"].includes(o.status)) clearInterval(timer);
+  }
+  async function load() {
+    if (demo) {
+      const t = Date.now();
+      return render({ code: "AV-K7Q2M", order_no: 14, status: "grilling", service: "pickup", first_name: "Ana", created_at: new Date(t - 12 * 60000).toISOString(), scheduled_for: null, total: 134, delivery_fee: 0,
+        store: { name: "Equipetrol", whatsapp: "59175552233", prep_minutes: 20 }, items: [{ name: "Macho Pilot Boeing", qty: 2 }, { name: "Gaseosa 500 ml", qty: 1 }],
+        events: [{ status: "new", at: new Date(t - 12 * 60000).toISOString() }, { status: "confirmed", at: new Date(t - 10 * 60000).toISOString() }, { status: "preparing", at: new Date(t - 8 * 60000).toISOString() }, { status: "grilling", at: new Date(t - 3 * 60000).toISOString() }] });
+    }
+    if (!/^[0-9a-f-]{36}$/i.test(token) || !CFG.supabaseUrl || !CFG.supabaseKey) return notFound();
+    try {
+      const r = await fetch(`${CFG.supabaseUrl}/rest/v1/rpc/track_order`, { method: "POST", headers: { apikey: CFG.supabaseKey, Authorization: `Bearer ${CFG.supabaseKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ token }) });
+      const o = await r.json();
+      if (!r.ok || !o || !o.code) return notFound();
+      render(o);
+    } catch { $("#sub").textContent = "Sin conexión con la torre. Reintentamos en unos segundos…"; }
+  }
+  load();
+  if (!demo) timer = setInterval(load, 15000);
+})();
+</script>
+</body>
+</html>

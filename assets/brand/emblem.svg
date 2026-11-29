@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Aviator">
+  <!-- Propeller emblem redrawn from the sign on the Av. San Martín hangar (assets/img/fachada.webp).
+       Replace with the official vector logo when the owner supplies it. -->
+  <rect width="512" height="512" rx="112" fill="#587019"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#f6f0da" stroke-width="22"/>
+  <g fill="#f6f0da" stroke="#34440a" stroke-width="10" stroke-linejoin="round">
+    <path d="M256 256 C 236 190, 236 110, 256 62 C 276 110, 276 190, 256 256Z"/>
+    <path d="M256 256 C 236 190, 236 110, 256 62 C 276 110, 276 190, 256 256Z" transform="rotate(120 256 256)"/>
+    <path d="M256 256 C 236 190, 236 110, 256 62 C 276 110, 276 190, 256 256Z" transform="rotate(240 256 256)"/>
+  </g>
+  <circle cx="256" cy="256" r="54" fill="#f2c71f" stroke="#34440a" stroke-width="12"/>
+  <circle cx="256" cy="256" r="16" fill="#34440a"/>
+</svg>

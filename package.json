@@ -1,0 +1,14 @@
+{
+  "name": "aviator-resto-bar",
+  "private": true,
+  "description": "Aviator · website, AvIA ordering assistant, order tracking and backoffice",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/tools.test.js",
+    "seed": "node scripts/seed-sql.js > supabase/seed.sql"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "openai": "^7.65.0"
+  }
+}
