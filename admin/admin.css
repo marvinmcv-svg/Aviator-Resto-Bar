@@ -1,6 +1,6 @@
 /* Aviator backoffice · same tokens as the site, calmer and denser. */
-:root { --red:#587019; --red-600:#4a5f12; --red-deep:#34440a; --wine:#11150a; --wine-2:#1c2212; --cream:#f6f0da; --cream-2:#e7dcb8; --paper:#fffaf0; --mustard:#f2c71f; --pink:#d2232a; --ink:#1b1f0e; --wa:#25d366; --ease:cubic-bezier(.2,.8,.2,1);
-  --st-new:#d2232a; --st-confirmed:#2f6fd0; --st-preparing:#8a5cd0; --st-grilling:#e07a10; --st-ready:#1f8a46; --st-out_for_delivery:#0f8a8a; --st-delivered:#6b7160; --st-cancelled:#9b1c16; }
+:root { --red:#4b5a23; --red-600:#3e4b1c; --red-deep:#2c3514; --wine:#121410; --wine-2:#1e211a; --cream:#f3eddc; --cream-2:#ddd0ab; --paper:#fffaf0; --mustard:#f2c230; --pink:#c8282d; --ink:#1a1c14; --wa:#25d366; --ease:cubic-bezier(.2,.8,.2,1);
+  --st-new:#c8282d; --st-confirmed:#2f6fd0; --st-preparing:#8a5cd0; --st-grilling:#e07a10; --st-ready:#1f8a46; --st-out_for_delivery:#0f8a8a; --st-delivered:#6b7160; --st-cancelled:#9b1c16; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { font: 15px/1.5 "DM Sans", system-ui, sans-serif; color: var(--ink); background: #f1ecd9; -webkit-font-smoothing: antialiased; }
@@ -42,9 +42,9 @@ h1, h2, h3 { font-family: "Titan One", sans-serif; font-weight: 400; line-height
 .main { padding: 24px clamp(14px, 3vw, 32px) 90px; min-width: 0; outline: none; }
 .vhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
 .vhead h1 { font-size: 2rem; } .vhead .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.card { background: var(--paper); border-radius: 18px; padding: 16px; box-shadow: 0 1px 0 rgba(0,0,0,.04), inset 0 0 0 1px rgba(52,68,10,.06); }
+.card { background: var(--paper); border-radius: 18px; padding: 16px; box-shadow: 0 1px 0 rgba(0,0,0,.04), inset 0 0 0 1px rgba(44,53,20,.06); }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
-.kpi { background: var(--paper); border-radius: 18px; padding: 14px 16px; box-shadow: inset 0 0 0 1px rgba(52,68,10,.06); border-left: 6px solid var(--cream-2); }
+.kpi { background: var(--paper); border-radius: 18px; padding: 14px 16px; box-shadow: inset 0 0 0 1px rgba(44,53,20,.06); border-left: 6px solid var(--cream-2); }
 .kpi small { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
 .kpi b { font-family: "Titan One"; font-weight: 400; font-size: 1.8rem; line-height: 1.1; }
 .kpi em { font-style: normal; font-size: .78rem; opacity: .7; display: block; }
@@ -55,7 +55,7 @@ h1, h2, h3 { font-family: "Titan One", sans-serif; font-weight: 400; line-height
 .tbl th { text-align: left; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; opacity: .6; padding: 8px; border-bottom: 2px solid var(--cream-2); position: sticky; top: 0; background: var(--paper); }
 .tbl td { padding: 9px 8px; border-bottom: 1px solid var(--cream-2); vertical-align: top; }
 .tbl tr:hover td { background: rgba(246,240,218,.6); }
-.tbl-wrap { overflow: auto; max-height: 70vh; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px rgba(52,68,10,.06); }
+.tbl-wrap { overflow: auto; max-height: 70vh; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1px rgba(44,53,20,.06); }
 .empty { text-align: center; padding: 40px 10px; opacity: .65; }
 .loading { padding: 40px; text-align: center; opacity: .6; }
 
@@ -77,7 +77,7 @@ h1, h2, h3 { font-family: "Titan One", sans-serif; font-weight: 400; line-height
 @keyframes flash { 50% { box-shadow: 0 0 0 4px var(--mustard); } }
 
 /* drawer / modal */
-.scrim { position: fixed; inset: 0; background: rgba(17,21,10,.45); z-index: 50; }
+.scrim { position: fixed; inset: 0; background: rgba(18,20,16,.45); z-index: 50; }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100%); background: var(--paper); z-index: 51; overflow: auto; padding: 20px; box-shadow: -20px 0 60px -20px rgba(0,0,0,.4); animation: slin .3s var(--ease); }
 .modal { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(480px, calc(100% - 24px)); max-height: 90svh; overflow: auto; background: var(--paper); border-radius: 22px; z-index: 52; padding: 22px; box-shadow: 0 40px 80px -20px rgba(0,0,0,.5); }
 .dhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }

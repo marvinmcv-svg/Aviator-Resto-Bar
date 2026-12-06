@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Aviator · Burgers, alitas y costillas BBQ · Santa Cruz de la Sierra</title>
   <meta name="description" content="Aviator: el hangar de las burgers en Santa Cruz. Burgers Hércules y Boeing desde Bs 49, alitas con 10 salsas, costillas BBQ y Happy Lunch a Bs 49. Equipetrol y Contenedores Norte. Pedí por WhatsApp.">
-  <meta name="theme-color" content="#587019">
+  <meta name="theme-color" content="#4b5a23">
   <link rel="canonical" href="https://aviator-resto-bar.vercel.app/">
   <meta property="og:type" content="restaurant">
   <meta property="og:site_name" content="Aviator">
@@ -25,8 +25,8 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Titan+One&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/hero/slide-happy.webp" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Titan+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero/hero-burger.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Restaurant","name":"Aviator","servesCuisine":["Hamburguesas","Alitas","Costillas BBQ","Steaks","Americana"],
@@ -63,7 +63,7 @@
 </svg>
 
 <!-- Promo ticker (filled by app.js) -->
-<div class="ticker" aria-label="Novedades"><div class="ticker__track" id="ticker"></div></div>
+<div class="ticker" aria-label="Novedades de la torre"><div class="ticker__track" id="ticker"></div></div>
 
 <header class="hdr" id="hdr">
   <div class="wrap hdr__inner">
@@ -98,106 +98,84 @@
 </nav>
 
 <main id="main">
-  <!-- HERO: promo carousel. Prices here must match js/data.js -->
-  <section class="hero" id="top" aria-roledescription="carousel" aria-label="Promos de Aviator">
-    <h1 class="sr-only">Aviator · burgers, alitas y costillas BBQ en Santa Cruz de la Sierra</h1>
-
-    <article class="slide slide--red is-active" data-tone="dark" aria-roledescription="slide" aria-label="1 de 5: Happy Lunch">
-      <div class="slide__bg"></div>
-      <div class="wrap slide__grid">
-        <div class="slide__copy">
-          <span class="kicker">Lunes a viernes · 11:30 a 16:00</span>
-          <h2 class="slide__title">Happy <span>Lunch</span></h2>
-          <div class="price"><span class="price__cur">Bs</span><span class="price__num">49</span><span class="price__desc">Hamburguesa + papas + chopp Paceña (o Pepsi / 7up).</span></div>
-          <div class="ctas"><button class="btn btn--accent btn--lg" data-add="happy-lunch">Sumar a mi pedido</button><a class="btn btn--ghost btn--lg" href="#happy-lunch">Ver detalles</a></div>
+  <!-- HERO: "Torre de control" — night hangar, the real propeller mark spinning behind the burger,
+       a fighter-HUD lock, then the departures board (today's deals, live status) and the boarding pass. -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__grid-lines"></div><div class="hero__glow"></div>
+      <span class="contrail contrail--1"></span><span class="contrail contrail--2"></span><span class="contrail contrail--3"></span>
+      <div class="hero__big">AV</div>
+    </div>
+    <div class="wrap hero__wrap">
+      <div class="hero__copy">
+        <p class="hero__tag"><span class="rec"></span>Torre Aviator · Santa Cruz · <span id="heroClock">--:--</span></p>
+        <h1 class="hero__title" id="heroTitle"><span class="sr-only">Aviator: </span><span class="ln">Burgers</span><span class="ln">de alto</span><span class="ln hl">vuelo.</span></h1>
+        <p class="hero__lede">Pan marcado a fuego con nuestra hélice, alitas con 10 salsas y costillas BBQ para la tripulación. Elegí tu vuelo: nosotros prendemos la parrilla.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--accent btn--lg" href="#abordar" data-throttle>Abordar ahora <span aria-hidden="true">✈</span></a>
+          <a class="btn btn--ghost btn--lg" href="#menu" data-throttle>Ver la carta</a>
         </div>
-        <div class="slide__media">
-          <img class="photo" src="assets/hero/slide-happy.webp" width="1000" height="750" alt="Burger con pan marcado Aviator, tocino y papas rizadas" fetchpriority="high">
-          <div class="sticker" aria-hidden="true">
-            <svg viewBox="0 0 128 128"><defs><path id="circ" d="M64 64 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"/></defs><text><textPath href="#circ">BURGERS · WINGS · RIBS · AVIATOR · </textPath></text></svg>
-            <b>✈</b>
-          </div>
-        </div>
+        <ul class="gauges" aria-label="Datos de vuelo">
+          <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><circle class="g" cx="32" cy="32" r="27" pathLength="100" style="--v:78"/></svg><b>210 g</b><span>carne Boeing</span></li>
+          <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><circle class="g" cx="32" cy="32" r="27" pathLength="100" style="--v:100"/></svg><b>10</b><span>salsas</span></li>
+          <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><circle class="g" cx="32" cy="32" r="27" pathLength="100" style="--v:90"/></svg><b>4.5★</b><span>en Google</span></li>
+        </ul>
       </div>
-    </article>
-
-    <article class="slide slide--cream" data-tone="light" aria-roledescription="slide" aria-label="2 de 5: Costillas BBQ" inert>
-      <div class="slide__bg"></div>
-      <div class="wrap slide__grid">
-        <div class="slide__copy">
-          <span class="kicker">Para compartir de a 2</span>
-          <h2 class="slide__title">Costillas <span>BBQ</span></h2>
-          <div class="price"><span class="price__cur">Bs</span><span class="price__num">139</span><span class="price__desc">Full Rack: 1 kg de costillas. ¿Para vos solo? Medio Rack ½ kg a Bs 78.</span></div>
-          <div class="ctas"><button class="btn btn--primary btn--lg" data-add="full-rack">Sumar Full Rack</button><button class="btn btn--outline btn--lg" data-add="medio-rack">Medio Rack · 78</button></div>
-        </div>
-        <div class="slide__media"><img class="photo" src="assets/hero/slide-costillas.webp" width="1000" height="750" alt="Rack de costillas BBQ con coleslaw y papas" loading="lazy"></div>
+      <div class="hero__stage">
+        <div class="prop" aria-hidden="true"><svg viewBox="-250 -250 500 500"><g fill="currentColor">
+    <path transform="scale(1.14)" fill-rule="evenodd" d="M92 0A92 92 0 1 1 -92 0A92 92 0 1 1 92 0Z M-3.2 -37.9 L-7.6 -74.6 L7.6 -74.6 L3.2 -37.9Z M9.9 -36.7 L18.4 -72.7 L32.6 -67.5 L16.0 -34.5Z M21.9 -31.1 L42.2 -62.0 L53.8 -52.3 L26.8 -26.9Z M31.2 -21.7 L60.8 -43.9 L68.4 -30.7 L34.4 -16.1Z M36.7 -9.8 L72.2 -20.4 L74.8 -5.5 L37.8 -3.4Z M37.8 3.4 L74.8 5.5 L72.2 20.4 L36.7 9.8Z M34.4 16.1 L68.4 30.7 L60.8 43.9 L31.2 21.7Z M26.8 26.9 L53.8 52.3 L42.2 62.0 L21.9 31.1Z M16.0 34.5 L32.6 67.5 L18.4 72.7 L9.9 36.7Z M3.2 37.9 L7.6 74.6 L-7.6 74.6 L-3.2 37.9Z M-9.9 36.7 L-18.4 72.7 L-32.6 67.5 L-16.0 34.5Z M-21.9 31.1 L-42.2 62.0 L-53.8 52.3 L-26.8 26.9Z M-31.2 21.7 L-60.8 43.9 L-68.4 30.7 L-34.4 16.1Z M-36.7 9.8 L-72.2 20.4 L-74.8 5.5 L-37.8 3.4Z M-37.8 -3.4 L-74.8 -5.5 L-72.2 -20.4 L-36.7 -9.8Z M-34.4 -16.1 L-68.4 -30.7 L-60.8 -43.9 L-31.2 -21.7Z M-26.8 -26.9 L-53.8 -52.3 L-42.2 -62.0 L-21.9 -31.1Z M-16.0 -34.5 L-32.6 -67.5 L-18.4 -72.7 L-9.9 -36.7Z"/>
+    <g class="blades">
+      <path d="M-7 -12C-12 -70 -18 -132 -16 -188C-15 -224 -7 -242 0 -242C7 -242 15 -224 16 -188C18 -132 12 -70 7 -12Z"/>
+      <path d="M-7 -12C-12 -70 -18 -132 -16 -188C-15 -224 -7 -242 0 -242C7 -242 15 -224 16 -188C18 -132 12 -70 7 -12Z" transform="rotate(120)"/>
+      <path d="M-7 -12C-12 -70 -18 -132 -16 -188C-15 -224 -7 -242 0 -242C7 -242 15 -224 16 -188C18 -132 12 -70 7 -12Z" transform="rotate(240)"/>
+    </g>
+    <path transform="scale(1.14)" fill-rule="evenodd" d="M31 0A31 31 0 1 1 -31 0A31 31 0 1 1 31 0Z M11 0A11 11 0 1 1 -11 0A11 11 0 1 1 11 0Z" style="fill:var(--hub,currentColor)"/>
+  </g></svg></div>
+        <div class="hero__photo"><img src="assets/hero/hero-burger.webp" width="1100" height="1100" alt="Burger Aviator con el pan marcado con la hélice, tocino, salsa y papas rizadas sobre el papel con hélices" fetchpriority="high"></div>
+        <svg class="hud" viewBox="0 0 600 600" aria-hidden="true">
+          <circle class="hud__ring hud__spin" cx="300" cy="300" r="262" pathLength="360"/>
+          <circle class="hud__ring2" cx="300" cy="300" r="232"/>
+          <g class="hud__ticks"></g>
+          <path class="hud__br" d="M92 150V92h58M508 150V92h-58M92 450v58h58M508 450v58h-58"/>
+          <path class="hud__x" d="M300 26v44M300 530v44M26 300h44M530 300h44"/>
+        </svg>
+        <div class="lock" aria-hidden="true"><span>TGT LOCK</span></div>
+        <a class="hud__label hud__label--a" href="#menu" data-tab="hercules"><small>OBJETIVO</small><b>Hércules 165 g</b><em>Bs 49</em></a>
+        <a class="hud__label hud__label--b" href="#menu" data-tab="boeing"><small>ALT. MÁX</small><b>Boeing 210 g</b><em>Bs 61</em></a>
+        <a class="wingman" href="#menu" data-tab="wings"><img src="assets/hero/hero-wings.webp" width="520" height="520" alt="Alitas Aviator bañadas en salsa" loading="lazy"><span>Wingman<br><b>Alitas · Bs 34</b></span></a>
       </div>
-    </article>
-
-    <article class="slide slide--wine" data-tone="dark" aria-roledescription="slide" aria-label="3 de 5: Alitas Aviator" inert>
-      <div class="slide__bg"><div class="slide__blur" style="background-image:url(assets/img/alitas.webp)"></div></div>
-      <div class="wrap slide__grid">
-        <div class="slide__copy">
-          <span class="kicker">10 salsas · de Sweet a Hiroshima</span>
-          <h2 class="slide__title">Alitas <span>Aviator</span></h2>
-          <div class="price"><span class="price__cur">Bs</span><span class="price__num">34</span><span class="price__desc">6 alitas con tu salsa. Escuadrón de 12, 18 o 24 también.</span></div>
-          <div class="ctas"><button class="btn btn--accent btn--lg" data-add="alitas-6">Sumar 6 alitas</button><a class="btn btn--ghost btn--lg" href="#menu" data-tab="wings">Ver salsas</a></div>
-        </div>
-        <div class="slide__media">
-          <div class="tilt"><img src="assets/img/alitas.webp" width="900" height="900" alt="Alitas bañadas en salsa buffalo" loading="lazy"></div>
-          <div class="blob">¡Elegí 1 salsa cada 6 alitas!</div>
-        </div>
-      </div>
-    </article>
-
-    <article class="slide slide--share" data-tone="dark" aria-roledescription="slide" aria-label="4 de 5: Surf &amp; Turf" inert>
-      <div class="slide__bg"></div>
-      <div class="wrap slide__grid">
-        <div class="slide__copy">
-          <span class="kicker">Signature · mar y tierra</span>
-          <h2 class="slide__title">Surf <span>&amp; Turf</span></h2>
-          <div class="price"><span class="price__cur">Bs</span><span class="price__num">135</span><span class="price__desc">Corte a la parrilla con camarones apanados. Se cocina al momento.</span></div>
-          <div class="ctas"><button class="btn btn--accent btn--lg" data-add="surf-turf">Sumar a mi pedido</button><a class="btn btn--ghost btn--lg" href="#menu" data-tab="steaks">Ver steaks</a></div>
-        </div>
-        <div class="slide__media"><img class="photo" src="assets/hero/slide-surf.webp" width="1000" height="750" alt="Steak con camarones apanados, puré de camote y vegetales" loading="lazy"></div>
-      </div>
-    </article>
-
-    <article class="slide slide--slate" data-tone="dark" aria-roledescription="slide" aria-label="5 de 5: Signature Steaks" inert>
-      <div class="slide__bg"><div class="slide__blur" style="background-image:url(assets/img/steak-parrilla.webp)"></div></div>
-      <div class="wrap slide__grid">
-        <div class="slide__copy">
-          <span class="kicker">Signature Steaks</span>
-          <h2 class="slide__title">Cortes <span>de piloto</span></h2>
-          <div class="price"><span class="price__cur">desde Bs</span><span class="price__num">95</span><span class="price__desc">Jumbo Steak 95 · Red Sky Steak 104. Hasta 45 min: se hacen al momento.</span></div>
-          <div class="ctas"><button class="btn btn--accent btn--lg" data-add="jumbo-steak">Sumar Jumbo Steak</button><a class="btn btn--ghost btn--lg" href="#menu" data-tab="steaks">Ver cortes</a></div>
-        </div>
-        <div class="slide__media">
-          <div class="frame"><img src="assets/hero/slide-steak.webp" width="1000" height="750" alt="Steak a la parrilla con puré de camote" loading="lazy"></div>
-        </div>
-      </div>
-    </article>
-
-    <div class="hero__ui"><div class="wrap">
-      <div class="dots" role="tablist" aria-label="Elegir promo" id="dots"></div>
-      <p class="terms">Precios en bolivianos · en el local o por WhatsApp</p>
-    </div></div>
-    <aside class="qr" id="qrCard"><button aria-label="Ocultar QR" id="qrClose">✕</button><img src="assets/brand/qr-whatsapp.svg" width="104" height="104" alt="Código QR de WhatsApp de Aviator">¡Pedí por WhatsApp!</aside>
-    <div class="teeth"></div>
+    </div>
+    <div class="runway" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </section>
 
-  <div class="orderbox-anchor">
-    <form class="orderbox" id="orderbox" aria-labelledby="obTitle">
-      <h2 id="obTitle">¿Dónde aterriza tu pedido?</h2>
-      <div class="seg" role="group" aria-label="Tipo de pedido" id="obSeg"></div>
-      <div class="orderbox__row">
-        <label class="sr-only" for="obBranch">Sucursal</label>
-        <select class="select" id="obBranch"></select>
-        <button class="btn btn--dark" type="submit">Empezar →</button>
+  <section class="ops" id="abordar" aria-label="Salidas de hoy y pase de abordaje">
+    <div class="wrap ops__grid">
+      <div class="board" role="region" aria-labelledby="boardTitle">
+        <div class="board__head"><span id="boardTitle"><span aria-hidden="true">✈</span> Salidas <i>Departures</i></span><span class="board__clock" id="boardClock">--:--</span></div>
+        <div class="board__cols" aria-hidden="true"><span>Vuelo</span><span>Destino</span><span class="c-det">Detalle</span><span>Tarifa</span><span>Estado</span></div>
+        <ul class="board__rows" id="board"></ul>
+        <p class="board__foot">Tocá un vuelo para sumarlo a tu pedido</p>
       </div>
-      <p class="status-line" id="obStatus" aria-live="polite"></p>
-    </form>
-  </div>
+      <form class="pass" id="orderbox" aria-labelledby="obTitle">
+        <div class="pass__main">
+          <p class="pass__kick" id="obTitle">Pase de abordaje <i>Boarding pass</i></p>
+          <div class="pass__route">
+            <div><small>Desde</small><b>SCZ</b><span>Tu hambre</span></div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plane"/></svg>
+            <div><small>Hacia</small><b id="passCode">EQP</b><span id="passDest">Aviator</span></div>
+          </div>
+          <div class="seg" role="group" aria-label="Tipo de pedido" id="obSeg"></div>
+          <label class="pass__field"><span>Puerta · sucursal</span><select class="select" id="obBranch"></select></label>
+          <p class="status-line" id="obStatus" aria-live="polite"></p>
+        </div>
+        <div class="pass__stub">
+          <div class="pass__seat"><small>Asiento</small><b>1A</b><small>Clase</small><b>Hambre</b></div>
+          <div class="barcode" aria-hidden="true"></div>
+          <button class="btn btn--dark btn--block" type="submit">Abordar →</button>
+        </div>
+      </form>
+    </div>
+  </section>
 
   <section class="offers" id="promos" aria-labelledby="offersTitle">
     <h2 class="offers__title" id="offersTitle">Despegá con estos</h2>

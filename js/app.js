@@ -78,6 +78,7 @@
   function renderTicker() {
     const hs = C.promoStatus(happy, TZ);
     const items = [
+      `ATIS SCZ ${C.localParts(TZ).hhmm} · <b>${openCount().open} de ${D.branches.length}</b> hangares abiertos`,
       `Burgers Hércules desde <b>${money(49)}</b> · Boeing 210 g a <b>${money(61)}</b>`,
       hs.state === "on" ? `<b>Happy Lunch ${money(49)}</b> en vuelo: hoy hasta las 16:00` : `<b>Happy Lunch ${money(49)}</b> · lunes a viernes 11:30–16:00`,
       `Alitas con <b>10 salsas</b> · de Sweet a Hiroshima 🔥`,
@@ -102,33 +103,60 @@
     $("#liveCount").innerHTML = `<span class="dot ${open ? "" : "dot--off"}"></span><span>${open} de ${total} abiertas</span>`;
   }
 
-  /* ---------------- hero carousel ---------------- */
-  const slides = $$(".slide"); let cur = 0, timer, paused = false, heroVisible = true;
-  const dots = $("#dots");
-  dots.innerHTML = slides.map((s, i) => `<button role="tab" aria-selected="${i === 0}" aria-label="${esc(s.getAttribute("aria-label"))}"></button>`).join("");
-  function go(i) {
-    slides[cur].classList.remove("is-active"); slides[cur].setAttribute("inert", "");
-    cur = (i + slides.length) % slides.length;
-    slides[cur].classList.add("is-active"); slides[cur].removeAttribute("inert");
-    $$("button", dots).forEach((d, k) => d.setAttribute("aria-selected", k === cur));
-    hdr.classList.toggle("on-light", slides[cur].dataset.tone === "light");
-    $$("video", $(".hero")).forEach((v) => v.closest(".slide") === slides[cur] && heroVisible ? v.play().catch(() => {}) : v.pause());
-  }
-  function schedule() { clearInterval(timer); if (!reduced && !paused) timer = setInterval(() => !document.hidden && go(cur + 1), 6500); }
-  $$("button", dots).forEach((d, i) => d.addEventListener("click", () => { go(i); schedule(); }));
-  dots.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { go(cur + (e.key === "ArrowRight" ? 1 : -1)); $$("button", dots)[cur].focus(); schedule(); } });
+  /* ---------------- hero: torre de control ---------------- */
   const hero = $(".hero");
-  hero.addEventListener("mouseenter", () => { paused = true; schedule(); });
-  hero.addEventListener("mouseleave", () => { paused = false; schedule(); });
-  hero.addEventListener("focusin", () => { paused = true; schedule(); });
-  hero.addEventListener("focusout", () => { paused = false; schedule(); });
-  let sx = null;
-  hero.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
-  hero.addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); schedule(); } sx = null; });
-  new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; go(cur); }, { threshold: .2 }).observe(hero);
-  schedule();
-  if (sessionStorage.getItem("aviator.qr") === "off") $("#qrCard").remove();
-  else $("#qrClose").onclick = () => { $("#qrCard").remove(); sessionStorage.setItem("aviator.qr", "off"); };
+  // HUD compass ticks
+  (function ticks() {
+    const g = $(".hud__ticks"); let h = "";
+    for (let a = 0; a < 360; a += 10) { const r1 = a % 30 === 0 ? 240 : 246, rad = (a * Math.PI) / 180; h += `<line class="${a % 90 === 0 ? "major" : ""}" x1="${300 + r1 * Math.cos(rad)}" y1="${300 + r1 * Math.sin(rad)}" x2="${300 + 254 * Math.cos(rad)}" y2="${300 + 254 * Math.sin(rad)}"/>`; }
+    g.innerHTML = h;
+  })();
+  // throttle up: the propeller spins up while a CTA is hovered or focused
+  $$("[data-throttle]").forEach((b) => {
+    const on = () => hero.classList.add("is-throttle"), off = () => hero.classList.remove("is-throttle");
+    b.addEventListener("mouseenter", on); b.addEventListener("mouseleave", off); b.addEventListener("focus", on); b.addEventListener("blur", off);
+  });
+  // subtle parallax on the stage
+  const stage = $(".hero__stage");
+  if (!reduced && matchMedia("(pointer:fine)").matches) hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    stage.style.transform = `translate3d(${x * -14}px, ${y * -10}px, 0) rotateX(${y * 4}deg) rotateY(${x * -5}deg)`;
+  });
+  // split-flap departures board: today's deals with live status
+  const FLAP = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-";
+  function flapHTML(text, cls = "") { return `<span class="flap ${cls}">${[...text].map((c) => c === " " ? '<b class="sp"> </b>' : `<b>${esc(c)}</b>`).join("")}</span>`; }
+  function flipIn(root) {
+    if (reduced) return;
+    $$(".flap b:not(.sp)", root).forEach((b, i) => {
+      const final = b.textContent; let n = 6 + (i % 7);
+      const t = setInterval(() => { b.textContent = n-- > 0 ? FLAP[(Math.random() * FLAP.length) | 0] : final; if (n < 0) clearInterval(t); }, 45);
+    });
+  }
+  function boardRows() {
+    const hs = C.promoStatus(happy, TZ); const anyOpen = openCount().open > 0;
+    const hst = hs.state === "on" ? ["go", "Embarcando"] : hs.state === "later" ? ["ok", `Hoy ${happy.from}`] : ["off", hs.label.replace(/^Vuelve /, "").replace(/ a las.*/, "")];
+    const ontime = anyOpen ? ["ok", "A tiempo"] : ["off", "En tierra"];
+    return [
+      { code: "AV049", dest: "HAPPY LUNCH", det: "Burger + papas + chopp · Lun–Vie", price: CAT["happy-lunch"].price, st: hst, add: "happy-lunch" },
+      { code: "AV061", dest: "BOEING 210G", det: "Cualquier burger, tamaño Boeing", price: 61, st: ontime, tab: "boeing" },
+      { code: "AV034", dest: "ALITAS X6", det: "10 salsas · de Sweet a Hiroshima", price: CAT["alitas-6"].price, st: ontime, add: "alitas-6" },
+      { code: "AV139", dest: "FULL RACK BBQ", det: "1 kg de costillas · para 2", price: CAT["full-rack"].price, st: ontime, add: "full-rack" },
+      { code: "AV210", dest: "ALL-ABOARD", det: "Picada para 6 tripulantes", price: CAT["all-aboard"].price, st: ontime, add: "all-aboard" },
+    ];
+  }
+  let boardKey = "";
+  function renderBoard(force) {
+    const rows = boardRows(); const key = JSON.stringify(rows.map((r) => r.st));
+    if (!force && key === boardKey) return; boardKey = key;
+    $("#board").innerHTML = rows.map((r) => `<li><button type="button" class="brow" ${r.add ? `data-add="${r.add}"` : `data-tab="${r.tab}" data-go="#menu"`} aria-label="${esc(r.dest)}: ${esc(r.det)}, ${money(r.price)}, ${esc(r.st[1])}">
+      <span class="code">${flapHTML(r.code, "flap--y")}</span><span>${flapHTML(r.dest)}</span><span class="det">${esc(r.det)}</span><span>${flapHTML(String(r.price), "flap--y")}</span><span><span class="st-b st-b--${r.st[0]}">${esc(r.st[1])}</span></span></button></li>`).join("");
+    flipIn($("#board"));
+  }
+  $("#board").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) $(b.dataset.go).scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); });
+  function clocks() { const t = C.localParts(TZ).hhmm; $("#heroClock").textContent = t; $("#boardClock").textContent = t; }
+  renderBoard(true);
+  // flip the board again when it scrolls into view
+  new IntersectionObserver(([en], io) => { if (en.isIntersecting) { renderBoard(true); io.disconnect(); } }, { threshold: .3 }).observe($(".board"));
 
   /* ---------------- order box ---------------- */
   const SERVICES = D.config.delivery
@@ -142,10 +170,14 @@
   }
   function renderOrderbox() {
     const v = $("#obBranch").value; $("#obBranch").innerHTML = branchOptions(v || D.branches[0].id);
+    passDest();
     const { open, total, st } = openCount();
     if (open) $("#obStatus").innerHTML = `<span class="dot"></span><span><b>${open} de ${total}</b> sucursales abiertas ahora</span>`;
     else { const nx = st.find((x) => x.s.state === "opens") || st.find((x) => x.s.state === "closed"); $("#obStatus").innerHTML = `<span class="dot dot--off"></span><span>${esc(nx ? nx.s.label : "Consultá el horario por WhatsApp")}</span>`; }
   }
+  const CODES = { equipetrol: "EQP", "contenedores-norte": "CTN" };
+  function passDest() { const b = branchById($("#obBranch").value) || D.branches[0]; $("#passCode").textContent = CODES[b.id] || b.name.slice(0, 3).toUpperCase(); $("#passDest").textContent = `Aviator ${b.name}`; }
+  $("#obBranch").addEventListener("change", passDest);
   $("#orderbox").addEventListener("submit", (e) => { e.preventDefault(); funnel.intent = obIntent; funnel.branch = $("#obBranch").value; renderIntents(); goStep(2); $("#pedir").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); });
   $$("[data-start]").forEach((a) => a.addEventListener("click", () => { if (funnel.step === 1) renderIntents(); }));
 
@@ -548,7 +580,7 @@
   }
 
   /* ---------------- boot ---------------- */
-  function live() { renderLive(); renderOrderbox(); renderBranches(); }
+  function live() { renderLive(); renderOrderbox(); renderBranches(); clocks(); renderBoard(); }
   renderTicker(); renderSpot(); renderMenu(); renderAddons(); renderCombos(); renderStory(); renderIntents(); live(); renderCartUI(); funnelPreview(); onScroll(); reveal();
   setInterval(() => { live(); renderTicker(); }, 60000);
   if (location.hash === "#avia") openChat();

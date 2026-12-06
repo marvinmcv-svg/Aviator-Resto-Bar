@@ -15,7 +15,7 @@ It has four parts:
 - Vercel serverless function at `api/avia.js` for the assistant, Node ≥ 20.
 - Supabase (Postgres, Auth and Realtime) for orders, CRM, staff and audit.
 - Fonts: **Titan One** (close to the chunky lettering of the hangar sign) and **DM Sans**.
-- Palette: sampled from the restaurant's own photos. Hangar olive, cream lettering, propeller-hub yellow, and the red of the P-40 shark-mouth nose art painted inside the hangar. The shark-teeth nose art is the site's divider motif (`.teeth`).
+- Brand: the propeller mark (radial engine + three blades) traced from Aviator's wrapping paper and branded buns (`assets/brand/emblem-mark.svg`). Palette from the hangar: military olive drab, gunmetal, khaki, cream, propeller-hub yellow, and shark-mouth nose-art red for accents.
 
 ```
 index.html            homepage + SEO (Open Graph, schema.org Restaurant)
